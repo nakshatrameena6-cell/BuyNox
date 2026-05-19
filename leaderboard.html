@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ExcelEdge | Leaderboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eef2f8;
+    }
+    .leaderboard-table th {
+      background-color: #f6f9fc;
+      color: #1e4a6e;
+      font-weight: 600;
+    }
+    .leaderboard-table tr:hover {
+      background-color: #f8fafd;
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <header>
+    <div class="brand">
+      <h1>📘 ExcelEdge · Competitive Exams Hub</h1>
+      <div class="live-clock" id="liveClock">⏱️ Loading...</div>
+    </div>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">🏠 Dashboard</a></li>
+      <li><a href="events.html">📅 Events (JEE | NEET | GATE | UPSC)</a></li>
+      <li><a href="leaderboard.html" class="active">📊 Leaderboard</a></li>
+      <li><a href="resources.html">📌 Resources</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="card">
+      <h2>📊 Top Performers</h2>
+      <p style="margin-bottom: 1rem; color: #4f6f87;">Check out the highest scorers in recent mock tests.</p>
+      
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Name</th>
+            <th>Exam Category</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🥇 1</td>
+            <td>Aarav Sharma</td>
+            <td>JEE Advanced</td>
+            <td>285/360</td>
+          </tr>
+          <tr>
+            <td>🥈 2</td>
+            <td>Priya Singh</td>
+            <td>NEET UG</td>
+            <td>690/720</td>
+          </tr>
+          <tr>
+            <td>🥉 3</td>
+            <td>Rohan Gupta</td>
+            <td>GATE (CS)</td>
+            <td>82/100</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Sneha Patel</td>
+            <td>UPSC Prelims</td>
+            <td>135/200</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Karan Malhotra</td>
+            <td>CAT</td>
+            <td>99.5 %ile</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    ✨ Developed by: <strong>Ritika Sharma</strong> | Interactive JavaScript Dashboard | Event Registration System - Competitive Exams Theme
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

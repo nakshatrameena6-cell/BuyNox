@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ExcelEdge | Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <header>
+    <div class="brand">
+      <h1>📘 ExcelEdge · Competitive Exams Hub</h1>
+      <div class="live-clock" id="liveClock">⏱️ Loading...</div>
+    </div>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">🏠 Dashboard</a></li>
+      <li><a href="events.html">📅 Events (JEE | NEET | GATE | UPSC)</a></li>
+      <li><a href="leaderboard.html">📊 Leaderboard</a></li>
+      <li><a href="resources.html">📌 Resources</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- dynamic welcome back from storage -->
+    <div id="storageWelcome" class="welcome-back" style="display: none;"></div>
+
+    <div class="dashboard-grid">
+      <!-- LEFT: Registration Form + Validation + dynamic output -->
+      <div class="card">
+        <h2>🎯 Event Registration</h2>
+        <p style="margin-bottom: 1rem; color: #4f6f87;">Secure your seat for upcoming competitive exams 🧠</p>
+        <form id="examForm">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="regName" placeholder="e.g., Arjun Mehta" autocomplete="off">
+            <div id="nameError" class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="regEmail" placeholder="student@example.com">
+            <div id="emailError" class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label>Select Exam / Event *</label>
+            <select id="regEvent">
+              <option value="">-- Choose Exam --</option>
+              <option value="JEE Advanced 2025">🚀 JEE Advanced 2025</option>
+              <option value="NEET UG 2025">🩺 NEET UG 2025</option>
+              <option value="GATE 2026">⚙️ GATE 2026</option>
+              <option value="UPSC Prelims 2025">🏛️ UPSC Prelims 2025</option>
+              <option value="CAT 2025">📊 CAT 2025</option>
+            </select>
+            <div id="eventError" class="error-msg"></div>
+          </div>
+          <button type="submit" id="submitBtn">✨ Register Now</button>
+        </form>
+
+        <!-- dynamic display after successful submission -->
+        <div id="dynamicDisplay"></div>
+      </div>
+
+      <!-- RIGHT: API Integration & Live info -->
+      <div class="card">
+        <h2>📡 Upcoming Exam Alerts</h2>
+        <p style="font-size: 0.85rem; margin-bottom: 1rem;">🔁 Live from competitive exam API (mock posts / updates)</p>
+        <div id="apiDataContainer" class="api-grid">
+          <div style="text-align: center; color: #5e7e97;">Loading latest exam notifications...</div>
+        </div>
+        <div class="small-note">*Simulated real-time exam news feed (Fetch API + try/catch)</div>
+      </div>
+    </div>
+
+    <!-- Extra section: localStorage session & timer message -->
+    <div class="card" style="margin-top: 0.5rem;">
+      <div class="section-title">
+        <h2>📌 Dashboard Insights</h2>
+        <span id="timerMessage" style="background: #eef3fa; padding: 0.2rem 1rem; border-radius: 60px; font-size:0.8rem;"></span>
+      </div>
+      <div id="submissionStatus" style="font-size: 0.9rem; color:#2a6d4e;"></div>
+      <div id="liveUpdateArea" style="margin-top: 0.8rem; font-weight: 500;"></div>
+    </div>
+  </main>
+
+  <footer>
+    ✨ Developed by: <strong>Ritika Sharma</strong> | Interactive JavaScript Dashboard | Event Registration System - Competitive Exams Theme
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
