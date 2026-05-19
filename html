@@ -1,0 +1,627 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ExcelEdge | Competitive Exam Hub</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+      color: #1a2c3e;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Modern glassmorphic container */
+    .app-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15), 0 1px 2px rgba(0,0,0,0.05);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    /* Header & Nav */
+    header {
+      background: #0f2b3d;
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #fff, #b9e2ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .live-clock {
+      font-family: monospace;
+      background: #1e4a6e;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 1rem;
+      box-shadow: inset 0 1px 3px #0001, 0 2px 4px #0001;
+    }
+
+    nav {
+      background: #1a3f54;
+      padding: 0.7rem 2rem;
+      border-top: 1px solid #2c5a74;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      font-weight: 500;
+      cursor: default;
+      transition: 0.2s;
+      color: #e0f0fa;
+    }
+
+    nav ul li:hover {
+      color: white;
+      text-shadow: 0 0 4px #7bc5ff;
+    }
+
+    /* main grid */
+    main {
+      padding: 2rem 2rem 1.5rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 880px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+      body {
+        padding: 1rem;
+      }
+    }
+
+    /* cards */
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+      border: 1px solid #eef2f8;
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      border-left: 5px solid #2c7da0;
+      padding-left: 1rem;
+      color: #0f2b3d;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #1e4a6e;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #dce5ec;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      background: #fefefe;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2c7da0;
+      box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+    }
+
+    .error-msg {
+      color: #d14545;
+      font-size: 0.75rem;
+      margin-top: 0.3rem;
+      display: block;
+      font-weight: 500;
+    }
+
+    button {
+      background: #1f6e8c;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem 1.6rem;
+      border-radius: 2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+      background: #0e5a77;
+      transform: translateY(-1px);
+    }
+
+    .success-card {
+      background: #e2f3e9;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-top: 1.4rem;
+      border-left: 5px solid #2b9348;
+      animation: fadeSlide 0.4s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .welcome-back {
+      background: #fff3cf;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* API Grid */
+    .api-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .api-item {
+      background: #f8fafd;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      border-left: 4px solid #2c7da0;
+      transition: 0.1s;
+    }
+
+    .api-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #1f6e8c;
+    }
+
+    .api-item p {
+      font-size: 0.85rem;
+      color: #2c3e4e;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background: #e6edf2;
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.85rem;
+      color: #2c5a74;
+      border-top: 1px solid #cddfe8;
+      font-weight: 500;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, #cbdde6, transparent);
+    }
+
+    .small-note {
+      font-size: 0.75rem;
+      color: #437c9e;
+      margin-top: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <header>
+    <div class="brand">
+      <h1>📘 ExcelEdge · Competitive Exams Hub</h1>
+      <div class="live-clock" id="liveClock">⏱️ Loading...</div>
+    </div>
+  </header>
+  <nav>
+    <ul>
+      <li>🏠 Dashboard</li>
+      <li>📅 Events (JEE | NEET | GATE | UPSC)</li>
+      <li>📊 Leaderboard</li>
+      <li>📌 Resources</li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- dynamic welcome back from storage -->
+    <div id="storageWelcome" class="welcome-back" style="display: none;"></div>
+
+    <div class="dashboard-grid">
+      <!-- LEFT: Registration Form + Validation + dynamic output -->
+      <div class="card">
+        <h2>🎯 Event Registration</h2>
+        <p style="margin-bottom: 1rem; color: #4f6f87;">Secure your seat for upcoming competitive exams 🧠</p>
+        <form id="examForm">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="regName" placeholder="e.g., Arjun Mehta" autocomplete="off">
+            <div id="nameError" class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="regEmail" placeholder="student@example.com">
+            <div id="emailError" class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label>Select Exam / Event *</label>
+            <select id="regEvent">
+              <option value="">-- Choose Exam --</option>
+              <option value="JEE Advanced 2025">🚀 JEE Advanced 2025</option>
+              <option value="NEET UG 2025">🩺 NEET UG 2025</option>
+              <option value="GATE 2026">⚙️ GATE 2026</option>
+              <option value="UPSC Prelims 2025">🏛️ UPSC Prelims 2025</option>
+              <option value="CAT 2025">📊 CAT 2025</option>
+            </select>
+            <div id="eventError" class="error-msg"></div>
+          </div>
+          <button type="submit" id="submitBtn">✨ Register Now</button>
+        </form>
+
+        <!-- dynamic display after successful submission -->
+        <div id="dynamicDisplay"></div>
+      </div>
+
+      <!-- RIGHT: API Integration & Live info -->
+      <div class="card">
+        <h2>📡 Upcoming Exam Alerts</h2>
+        <p style="font-size: 0.85rem; margin-bottom: 1rem;">🔁 Live from competitive exam API (mock posts / updates)</p>
+        <div id="apiDataContainer" class="api-grid">
+          <div style="text-align: center; color: #5e7e97;">Loading latest exam notifications...</div>
+        </div>
+        <div class="small-note">*Simulated real-time exam news feed (Fetch API + try/catch)</div>
+      </div>
+    </div>
+
+    <!-- Extra section: localStorage session & timer message -->
+    <div class="card" style="margin-top: 0.5rem;">
+      <div class="section-title">
+        <h2>📌 Dashboard Insights</h2>
+        <span id="timerMessage" style="background: #eef3fa; padding: 0.2rem 1rem; border-radius: 60px; font-size:0.8rem;"></span>
+      </div>
+      <div id="submissionStatus" style="font-size: 0.9rem; color:#2a6d4e;"></div>
+      <div id="liveUpdateArea" style="margin-top: 0.8rem; font-weight: 500;"></div>
+    </div>
+  </main>
+
+  <footer>
+    ✨ Developed by: <strong>Ritika Sharma</strong> | Interactive JavaScript Dashboard | Event Registration System - Competitive Exams Theme
+  </footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // 1. let, const, Arrow functions, template literals, event listeners, DOM
+  // 2. Form validation (required, email regex)
+  // 3. Browser Storage: localStorage (save username)
+  // 4. Timers: setTimeout (welcome message after load) & setInterval (live clock)
+  // 5. API Integration: Fetch random user posts (simulated exam updates)
+  // 6. try-catch error handling
+  // 7. Dynamic display of registration data
+  // --------------------------------------------------------------
+
+  (function init() {
+    // ----- STORAGE: show "Welcome back, {username}" if exists -----
+    const storedName = localStorage.getItem('examDashboard_user');
+    const welcomeDiv = document.getElementById('storageWelcome');
+    if (storedName && storedName.trim() !== "") {
+      welcomeDiv.innerHTML = 👋 Welcome back, <strong>${escapeHtml(storedName)}</strong>! Ready to crack your next exam? 🎯;
+      welcomeDiv.style.display = 'block';
+      // optional: auto hide after 6 sec? not required but nice
+      setTimeout(() => {
+        if(welcomeDiv) welcomeDiv.style.opacity = '0.7';
+      }, 3000);
+    } else {
+      welcomeDiv.style.display = 'none';
+    }
+
+    // ----- TIMER: setInterval -> live clock -----
+    function updateLiveClock() {
+      const now = new Date();
+      const formatted = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const clockSpan = document.getElementById('liveClock');
+      if (clockSpan) clockSpan.innerHTML = 🕒 ${formatted} IST;
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+
+    // ----- setTimeout: welcome message after page load (3 sec)-----
+    setTimeout(() => {
+      const timerMsgDiv = document.getElementById('timerMessage');
+      if (timerMsgDiv) {
+        timerMsgDiv.innerHTML = '✨ Ready to rise & shine! ✨';
+        setTimeout(() => {
+          if (timerMsgDiv) timerMsgDiv.innerHTML = '📅 Stay consistent!';
+        }, 3000);
+      }
+      // Also show floating style toaster effect (temporary)
+      const statusArea = document.getElementById('submissionStatus');
+      if (statusArea && !statusArea.innerText.includes("Registered")) {
+        statusArea.innerHTML = '💡 Welcome! Start your exam journey by registering above.';
+      }
+    }, 3000);
+  })();
+
+  // Helper: Escape HTML to prevent injection
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // Form Validation (Arrow Functions + template literals)
+  const validateForm = () => {
+    const nameInput = document.getElementById('regName');
+    const emailInput = document.getElementById('regEmail');
+    const eventSelect = document.getElementById('regEvent');
+    
+    let isValid = true;
+    // clear previous errors
+    document.getElementById('nameError').innerText = '';
+    document.getElementById('emailError').innerText = '';
+    document.getElementById('eventError').innerText = '';
+
+    const nameVal = nameInput.value.trim();
+    if (nameVal === '') {
+      document.getElementById('nameError').innerText = '❌ Full name is required.';
+      isValid = false;
+    } else if (nameVal.length < 2) {
+      document.getElementById('nameError').innerText = '❌ Name must be at least 2 characters.';
+      isValid = false;
+    }
+
+    const emailVal = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;  // standard email format
+    if (emailVal === '') {
+      document.getElementById('emailError').innerText = '❌ Email address is required.';
+      isValid = false;
+    } else if (!emailPattern.test(emailVal)) {
+      document.getElementById('emailError').innerText = '❌ Enter a valid email (e.g., name@domain.com).';
+      isValid = false;
+    }
+
+    const eventVal = eventSelect.value;
+    if (eventVal === "") {
+      document.getElementById('eventError').innerText = '❌ Please select an exam event.';
+      isValid = false;
+    }
+
+    return { isValid, nameVal, emailVal, eventVal };
+  };
+
+  // function to display dynamic registration success & localStorage
+  const displayRegistrationSuccess = (name, email, eventName) => {
+    const displayDiv = document.getElementById('dynamicDisplay');
+    // using template literals & innerHTML
+    displayDiv.innerHTML = `
+      <div class="success-card">
+        <strong>✅ Registration Successful!</strong><br>
+        🧑‍🎓 <strong>${escapeHtml(name)}</strong><br>
+        📧 ${escapeHtml(email)}<br>
+        📖 Exam: <strong>${escapeHtml(eventName)}</strong><br>
+        <span style="font-size:0.75rem;">🎉 Confirmation sent to your registered email. Good luck!</span>
+      </div>
+    `;
+    // Also show global submission status
+    const statusArea = document.getElementById('submissionStatus');
+    statusArea.innerHTML = 🎉 ${escapeHtml(name)}, you are registered for ${escapeHtml(eventName)}. Keep studying!;
+    
+    // update localStorage with registered username
+    localStorage.setItem('examDashboard_user', name);
+    // update welcome back section dynamically if it exists
+    const welcomeDiv = document.getElementById('storageWelcome');
+    if (welcomeDiv) {
+      welcomeDiv.innerHTML = 👋 Welcome back, <strong>${escapeHtml(name)}</strong>! Your registration is confirmed for ${escapeHtml(eventName)}. 🚀;
+      welcomeDiv.style.display = 'block';
+    }
+    // scroll to display so user sees success feedback
+    displayDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  // form submit handler (event listener)
+  const regForm = document.getElementById('examForm');
+  regForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { isValid, nameVal, emailVal, eventVal } = validateForm();
+    if (isValid) {
+      displayRegistrationSuccess(nameVal, emailVal, eventVal);
+      // reset any old error messages
+    } else {
+      // optionally clear previous success display
+      const displayDiv = document.getElementById('dynamicDisplay');
+      displayDiv.innerHTML = '';
+      document.getElementById('submissionStatus').innerHTML = '❌ Please fix errors above.';
+    }
+  });
+
+  // -------------------- API Integration (Fetch + try/catch) --------------------
+  // Using JSONPlaceholder - posts API, but we map as "exam announcements / upcoming events"
+  const fetchExamUpdates = async () => {
+    const apiContainer = document.getElementById('apiDataContainer');
+    try {
+      // Show loading skeleton
+      apiContainer.innerHTML = <div style="text-align:center;">⏳ Fetching latest exam alerts ...</div>;
+      // Using fetch to get public posts (limit 6) -> transform into exam oriented updates
+      const response = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=5');
+      if (!response.ok) throw new Error(HTTP error! status: ${response.status});
+      const posts = await response.json();
+      
+      // Map posts to competitive exam related updates (creative but satisfy API data display)
+      const examTopics = [
+        "JEE Main 2025 application begins soon", 
+        "NEET 2025 revised syllabus out", 
+        "GATE 2026 notification released", 
+        "UPSC Prelims admit card updates",
+        "CAT 2025 registration deadline extended",
+        "SSC CGL Tier-2 results announced"
+      ];
+      
+      let outputHtml = '';
+      posts.forEach((post, idx) => {
+        // use post data but modify title to exam context for consistency, still use original body snippet
+        const examMsg = examTopics[idx % examTopics.length];
+        const snippet = post.body.substring(0, 85) + '...';
+        outputHtml += `
+          <div class="api-item">
+            <strong>📢 ${escapeHtml(examMsg)}</strong>
+            <p>🔹 ${escapeHtml(snippet)}</p>
+            <span style="font-size: 0.7rem; color:#5787a5;">#ExamAlert · ID:${post.id}</span>
+          </div>
+        `;
+      });
+      apiContainer.innerHTML = outputHtml;
+    } catch (error) {
+      console.error("API fetch error:", error);
+      apiContainer.innerHTML = <div style="background:#ffe0e0; border-radius:1rem; padding:1rem; color:#b33;">⚠️ Could not load exam updates. Using fallback data. <br> ${error.message}</div>;
+      // Fallback content in case of error (error handling display)
+      const fallbackData = [
+        { title: "📘 JEE Advanced 2025: Registration opens March", body: "Keep your credentials ready." },
+        { title: "📚 NEET UG 2025: Last date to apply extended", body: "Visit official NTA website." },
+        { title: "⚡ GATE 2026: New exam pattern", body: "Includes more analytical sections." }
+      ];
+      let fallbackHtml = '';
+      fallbackData.forEach(item => {
+        fallbackHtml += <div class="api-item"><strong>${item.title}</strong><p>${item.body}</p></div>;
+      });
+      apiContainer.innerHTML = fallbackHtml;
+    }
+  };
+
+  // Call API on page load
+  fetchExamUpdates();
+
+  // setInterval to refresh API every 45 sec? optional but nice (extra feature but fits "updates")
+  let apiRefreshInterval = setInterval(() => {
+    fetchExamUpdates();
+    const liveUpdateArea = document.getElementById('liveUpdateArea');
+    if (liveUpdateArea) {
+      liveUpdateArea.innerHTML = '🔄 Refreshed exam alerts just now!';
+      setTimeout(() => {
+        if (liveUpdateArea) liveUpdateArea.innerHTML = '';
+      }, 2000);
+    }
+  }, 45000);
+  
+  // Additional requirement: show a "success" message using setTimeout after first registration? Already have dynamic output.
+  // Also we maintain setInterval clock as required.
+  // Finally also demonstrate timerMessage using setTimeout (already above)
+  
+  // Optional: on storage display "welcome back" also uses template literals
+  
+  // Extra: interactive greeting using setInterval every 20 seconds rotating tips (just for interactivity)
+  const tips = ["💡 Tip: Solve previous year papers", "📅 Next exam: JEE Advanced in 3 months", "🎯 Consistency beats intensity", "🏆 Register for mock tests!"];
+  let tipIndex = 0;
+  setInterval(() => {
+    const tipDiv = document.getElementById('liveUpdateArea');
+    if (tipDiv && document.getElementById('submissionStatus').innerText.includes("Registered")) {
+      // show motivational tips only if registered, else generic but still fine
+      tipDiv.innerHTML = ✨ ${tips[tipIndex % tips.length]} ✨;
+      tipIndex++;
+      setTimeout(() => {
+        if (tipDiv && tipDiv.innerHTML.includes("✨")) tipDiv.innerHTML = '';
+      }, 5000);
+    } else if (tipDiv && !document.getElementById('dynamicDisplay').innerHTML.includes("Successful")) {
+      // random encouragement
+      tipDiv.innerHTML = 📌 Register now to get personalized updates!;
+      setTimeout(() => {
+        if (tipDiv && tipDiv.innerHTML.includes("Register")) tipDiv.innerHTML = '';
+      }, 4000);
+    }
+  }, 15000);
+  
+  // final requirement: all JS features (let, const, arrow, template literals, event listeners, DOM, storage, timers, api, try/catch)
+  // form validation, error messages, dynamic display
+  // also on page load, if user already registered, localStorage shows welcome back
+  // Additionally we also store username at registration success.
+  
+  // ensure that the error messages clear after new form attempts
+  const inputs = ['regName', 'regEmail', 'regEvent'];
+  inputs.forEach(id => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.addEventListener('input', () => {
+        // clear respective errors when user starts typing
+        if (id === 'regName') document.getElementById('nameError').innerText = '';
+        if (id === 'regEmail') document.getElementById('emailError').innerText = '';
+        if (id === 'regEvent') document.getElementById('eventError').innerText = '';
+        const statusMsgDiv = document.getElementById('submissionStatus');
+        if (statusMsgDiv && statusMsgDiv.innerText.includes("fix errors")) statusMsgDiv.innerHTML = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
