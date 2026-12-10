@@ -1,0 +1,19 @@
+{
+  "name": "buynox",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm --workspace=server run dev\" \"npm --workspace=client run dev\"",
+    "build": "npm --workspace=client run build",
+    "start": "npm --workspace=server run start",
+    "test": "npm --workspace=server run test",
+    "db:init": "npm --workspace=server run db:init",
+    "db:seed": "npm --workspace=server run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
